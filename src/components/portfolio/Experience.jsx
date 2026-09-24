@@ -41,10 +41,10 @@ const EXPERIENCE = [
 ];
 
 const EARLIER = [
-  'Addon Technologies Inc. — Software Developer (2012 – 2017): mobile app development with real-time data sync; Git & Agile workflows.',
-  'Shaking Earth Digital, LLC — Software Developer (2012): mobile applications with a focus on performance monitoring and user data protection.',
-  'Deloitte — Software Developer (2011): business software applications in Java, focused on reliability and quality assurance.',
-  'Gaudenzia, Inc. — House Manager (2007 – 2011): daily operations of a residential facility, including urgent incident response and conflict resolution.',
+  'Addon Technologies Inc. — Software Developer (2012–2017): Led mobile application development with real-time data sync; collaborated using Git and Agile workflows.',
+  'Shaking Earth Digital, LLC — Software Developer (2012): Built mobile applications with a focus on performance monitoring and user data protection.',
+  'Deloitte — Software Developer (2011): Built business software applications using Java, with a focus on reliability and quality assurance.',
+  'Gaudenzia, Inc. — House Manager (2007–2011): Managed daily operations of a residential facility, including urgent incident response and conflict resolution.',
 ];
 
 export default function Experience() {

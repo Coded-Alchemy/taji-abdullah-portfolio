@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Linkedin, Github, Copy, Check, Send, Loader2, Inbox } from 'lucide-react';
+import { Linkedin, Github, Check, Send, Loader2, Inbox } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useEditMode } from './EditModeContext';
 import { useToast } from '@/components/ui/use-toast';
@@ -18,11 +18,9 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [messagesOpen, setMessagesOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  const email = profile?.email || '';
   const linkedin = profile?.linkedin_url;
   const github = profile?.github_url;
   const openToWork = profile?.open_to_work;
@@ -41,17 +39,6 @@ export default function Contact() {
     };
     load();
   }, [isOwner, messagesOpen]);
-
-  const copyEmail = async () => {
-    if (!email) return;
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast({ title: 'Copy failed', variant: 'destructive' });
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -110,23 +97,6 @@ export default function Contact() {
         <div className="grid gap-8 lg:grid-cols-2">
           <Reveal delay={0.05} className="h-full">
           <div className="flex flex-col gap-8">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Email</p>
-              <button
-                onClick={copyEmail}
-                className="mt-2 inline-flex items-center gap-2 text-lg font-medium transition-colors hover:text-primary"
-              >
-                <Mail className="h-5 w-5 text-primary" />
-                {email || '—'}
-                {copied ? (
-                  <Check className="h-4 w-4 text-emerald-500" />
-                ) : (
-                  <Copy className="h-4 w-4 text-muted-foreground" />
-                )}
-              </button>
-              {copied && <p className="mt-1 text-xs text-emerald-500">Copied to clipboard</p>}
-            </div>
-
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Social</p>
               <div className="mt-2 flex gap-3">

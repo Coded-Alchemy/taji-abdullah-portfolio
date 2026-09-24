@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { MapPin, ArrowDown, Download, Linkedin, Github, Mail, Pencil } from 'lucide-react';
+import { MapPin, ArrowDown, Download, Linkedin, Github, Pencil } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { useEditMode } from './EditModeContext';
 import EditProfileDialog from './EditProfileDialog';
@@ -30,14 +30,12 @@ export default function Hero() {
   const hasResume = !isPlaceholder(resumeUrl);
   const avatar = profile?.avatar_image || '';
   const hasAvatar = !isPlaceholder(avatar);
-  const email = profile?.email || '';
   const linkedin = profile?.linkedin_url || '';
   const github = profile?.github_url || '';
 
   const socials = [
     { url: linkedin, Icon: Linkedin, label: 'LinkedIn' },
     { url: github, Icon: Github, label: 'GitHub' },
-    { url: email ? `mailto:${email}` : '', Icon: Mail, label: 'Email' },
   ].filter((s) => s.url);
 
   const initials = fullName

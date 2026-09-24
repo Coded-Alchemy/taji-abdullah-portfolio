@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import { useEditMode } from './EditModeContext';
 
 const isPlaceholder = (v) => !v || v.startsWith('[');
@@ -7,7 +7,6 @@ const isPlaceholder = (v) => !v || v.startsWith('[');
 export default function Footer() {
   const { profile } = useEditMode();
   const name = profile?.full_name || 'Taji Abdullah';
-  const email = profile?.email;
   const linkedin = profile?.linkedin_url;
   const github = profile?.github_url;
 
@@ -39,15 +38,6 @@ export default function Footer() {
                 aria-label="GitHub"
               >
                 <Github className="h-4 w-4" />
-              </a>
-            )}
-            {!isPlaceholder(email) && (
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                aria-label="Email"
-              >
-                <Mail className="h-4 w-4" />
               </a>
             )}
           </div>
