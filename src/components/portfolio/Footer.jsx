@@ -17,7 +17,6 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="text-center sm:text-left">
             <p className="font-heading text-lg font-bold">{name}</p>
-            <p className="mt-1 font-mono text-xs text-muted-foreground">Built with my AI TechCareer OS</p>
           </div>
           <div className="flex items-center gap-3">
             {!isPlaceholder(linkedin) && (
