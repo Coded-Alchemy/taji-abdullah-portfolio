@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { MapPin, ArrowDown, Download, Linkedin, Github, Pencil } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import { safeUrl } from '@/lib/safeUrl';
 import { useEditMode } from './EditModeContext';
 import EditProfileDialog from './EditProfileDialog';
 import Reveal from './Reveal';
@@ -98,7 +99,7 @@ export default function Hero() {
               </a>
               {hasResume ? (
                 <a
-                  href={resumeUrl}
+                  href={safeUrl(resumeUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
@@ -122,7 +123,7 @@ export default function Hero() {
                 {socials.map(({ url, Icon, label }) => (
                   <a
                     key={label}
-                    href={url}
+                    href={safeUrl(url)}
                     target={url.startsWith('http') ? '_blank' : undefined}
                     rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"

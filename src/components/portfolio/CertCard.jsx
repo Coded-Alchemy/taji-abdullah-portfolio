@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import { safeUrl } from '@/lib/safeUrl';
 
 const isPlaceholder = (v) => !v || v.startsWith('[');
 
@@ -58,7 +59,7 @@ export default function CertCard({ cert, isOwner, editMode, busy, onEdit, onDele
         </span>
         {hasUrl && (
           <a
-            href={c.credential_url}
+            href={safeUrl(c.credential_url)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"

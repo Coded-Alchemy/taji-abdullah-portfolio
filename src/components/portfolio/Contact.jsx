@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import MessagesDialog from './MessagesDialog';
 import Reveal from './Reveal';
+import { safeUrl } from '@/lib/safeUrl';
 
 const isPlaceholder = (v) => !v || v.startsWith('[');
 
@@ -102,7 +103,7 @@ export default function Contact() {
               <div className="mt-2 flex gap-3">
                 {!isPlaceholder(linkedin) && (
                   <a
-                    href={linkedin}
+                    href={safeUrl(linkedin)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
@@ -113,7 +114,7 @@ export default function Contact() {
                 )}
                 {!isPlaceholder(github) && (
                   <a
-                    href={github}
+                    href={safeUrl(github)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"

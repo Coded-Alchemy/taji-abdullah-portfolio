@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pencil, Trash2, ArrowUp, ArrowDown, Star, Check, Github, ExternalLink } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import { safeUrl } from '@/lib/safeUrl';
 
 const isPlaceholder = (v) => !v || v.startsWith('[');
 
@@ -107,7 +108,7 @@ export default function ProjectCard({
           <div className="mt-4 flex flex-wrap gap-4 pt-1">
             {hasGithub && (
               <a
-                href={p.github_url}
+                href={safeUrl(p.github_url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
@@ -117,7 +118,7 @@ export default function ProjectCard({
             )}
             {hasLive && (
               <a
-                href={p.live_url}
+                href={safeUrl(p.live_url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
