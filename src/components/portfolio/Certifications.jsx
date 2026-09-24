@@ -5,6 +5,7 @@ import { useEditMode } from './EditModeContext';
 import { useToast } from '@/components/ui/use-toast';
 import CertCard from './CertCard';
 import EditCertificationDialog from './EditCertificationDialog';
+import Reveal from './Reveal';
 
 function parseDate(s) {
   const d = new Date(s);
@@ -80,6 +81,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="border-t border-border/60 py-[clamp(4rem,10vh,8rem)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
         <div className="mb-12 flex items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">
@@ -105,6 +107,7 @@ export default function Certifications() {
             </button>
           )}
         </div>
+        </Reveal>
 
         {loading ? (
           <div className="flex justify-center py-16">
@@ -118,9 +121,10 @@ export default function Certifications() {
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {certs.map((c) => (
-              <CertCard
-                key={c.id}
+            {certs.map((c, i) => (
+              <Reveal key={c.id} delay={i * 0.07} className="h-full">
+                <CertCard
+                  key={c.id}
                 cert={c}
                 isOwner={isOwner}
                 editMode={editMode}
@@ -131,6 +135,7 @@ export default function Certifications() {
                 }}
                 onDelete={() => handleDelete(c)}
               />
+                </Reveal>
             ))}
           </div>
         )}

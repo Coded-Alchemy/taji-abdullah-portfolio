@@ -5,6 +5,7 @@ import { useEditMode } from './EditModeContext';
 import { useToast } from '@/components/ui/use-toast';
 import ProjectCard from './ProjectCard';
 import EditProjectDialog from './EditProjectDialog';
+import Reveal from './Reveal';
 
 function sortProjects(list) {
   return [...list].sort((a, b) => {
@@ -112,6 +113,7 @@ export default function Projects() {
   return (
     <section id="projects" className="border-t border-border/60 py-[clamp(4rem,10vh,8rem)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
         <div className="mb-12 flex items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">03 / Projects</p>
@@ -133,6 +135,7 @@ export default function Projects() {
             </button>
           )}
         </div>
+        </Reveal>
 
         {loading ? (
           <div className="flex items-center justify-center py-16 text-muted-foreground">
@@ -147,7 +150,8 @@ export default function Projects() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
             {projects.map((p, i) => (
-              <ProjectCard
+              <Reveal key={p.id} delay={i * 0.07} className="h-full">
+                <ProjectCard
                 key={p.id}
                 project={p}
                 index={i}
@@ -161,6 +165,7 @@ export default function Projects() {
                 onMoveDown={() => move(i, 1)}
                 onToggleFeatured={() => handleToggleFeatured(p)}
               />
+                </Reveal>
             ))}
           </div>
         )}

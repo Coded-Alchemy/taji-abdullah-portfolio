@@ -3,6 +3,7 @@ import { MapPin, ArrowDown, Download, Linkedin, Github, Mail, Pencil } from 'luc
 import { Image } from '@/components/ui/image';
 import { useEditMode } from './EditModeContext';
 import EditProfileDialog from './EditProfileDialog';
+import Reveal from './Reveal';
 
 const HERO_BG = 'https://media.base44.com/images/public/6ab468e93e16489770245782/2538bbb14_generated_dabdae19.jpg';
 
@@ -67,7 +68,7 @@ export default function Hero() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 py-[clamp(4rem,10vh,8rem)] sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7" y={32}>
             {openToWork && (
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-600 dark:text-green-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
@@ -144,7 +145,7 @@ export default function Hero() {
                 Edit Profile
               </button>
             )}
-          </div>
+          </Reveal>
 
           <div className="flex justify-center lg:col-span-5">
             <div className="relative h-56 w-56 sm:h-64 sm:w-64 lg:h-72 lg:w-72">

@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useEditMode } from './EditModeContext';
 import { useToast } from '@/components/ui/use-toast';
 import SkillGroup from './SkillGroup';
+import Reveal from './Reveal';
 
 export default function Skills() {
   const { isOwner, editMode } = useEditMode();
@@ -111,6 +112,7 @@ export default function Skills() {
   return (
     <section id="skills" className="border-t border-border/60 py-[clamp(4rem,10vh,8rem)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
         <div className="mb-12 flex items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">04 / Skills</p>
@@ -131,6 +133,7 @@ export default function Skills() {
             </button>
           )}
         </div>
+        </Reveal>
 
         {addingCat && (
           <div className="mb-6 flex flex-wrap gap-2">
@@ -177,9 +180,10 @@ export default function Skills() {
           </div>
         ) : (
           <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {categoryOrder.map((cat) => (
-              <SkillGroup
-                key={cat}
+            {categoryOrder.map((cat, i) => (
+              <Reveal key={cat} delay={i * 0.06} className="h-full">
+                <SkillGroup
+                  key={cat}
                 category={cat}
                 skills={groups[cat]}
                 isOwner={isOwner}
@@ -189,6 +193,7 @@ export default function Skills() {
                 onRemoveSkill={removeSkill}
                 onRemoveCategory={removeCategory}
               />
+                </Reveal>
             ))}
           </div>
         )}

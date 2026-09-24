@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import MessagesDialog from './MessagesDialog';
+import Reveal from './Reveal';
 
 const isPlaceholder = (v) => !v || v.startsWith('[');
 
@@ -76,6 +77,7 @@ export default function Contact() {
   return (
     <section id="contact" className="border-t border-border/60 py-[clamp(4rem,10vh,8rem)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
         <div className="mb-12 flex items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">06 / Contact</p>
@@ -103,8 +105,10 @@ export default function Contact() {
             </button>
           )}
         </div>
+        </Reveal>
 
         <div className="grid gap-8 lg:grid-cols-2">
+          <Reveal delay={0.05} className="h-full">
           <div className="flex flex-col gap-8">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Email</p>
@@ -151,7 +155,9 @@ export default function Contact() {
               </div>
             </div>
           </div>
+          </Reveal>
 
+          <Reveal delay={0.12} className="h-full">
           <div>
             {submitted ? (
               <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 text-center">
@@ -216,6 +222,7 @@ export default function Contact() {
               </form>
             )}
           </div>
+          </Reveal>
         </div>
       </div>
 

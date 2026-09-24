@@ -22,7 +22,7 @@ export default function SkillGroup({
   };
 
   return (
-    <div className="bg-card p-6">
+    <div className="h-full bg-card p-6">
       <div className="flex items-center justify-between gap-2">
         <h3 className="font-mono text-xs uppercase tracking-widest text-primary">{category}</h3>
         {isOwner && editMode && (

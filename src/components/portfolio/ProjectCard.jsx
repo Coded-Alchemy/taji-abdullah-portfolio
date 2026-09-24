@@ -29,7 +29,7 @@ export default function ProjectCard({
 
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-card shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(37,99,235,0.18)] ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(37,99,235,0.18)] ${
         p.featured ? 'border-primary/50 ring-1 ring-primary/20' : 'border-border'
       }`}
     >

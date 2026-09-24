@@ -1,5 +1,6 @@
 import React from 'react';
 import { EditModeProvider } from '@/components/portfolio/EditModeContext';
+import SeoMeta from '@/components/portfolio/SeoMeta';
 import Navbar from '@/components/portfolio/Navbar';
 import Hero from '@/components/portfolio/Hero';
 import About from '@/components/portfolio/About';
@@ -13,6 +14,7 @@ import Footer from '@/components/portfolio/Footer';
 export default function Home() {
   return (
     <EditModeProvider>
+      <SeoMeta />
       <div className="min-h-screen bg-background text-foreground">
         <Navbar />
         <main>

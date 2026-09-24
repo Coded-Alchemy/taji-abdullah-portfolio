@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pencil } from 'lucide-react';
 import { useEditMode } from './EditModeContext';
 import EditProfileDialog from './EditProfileDialog';
+import Reveal from './Reveal';
 
 export default function About() {
   const { profile, isOwner, editMode } = useEditMode();
@@ -13,6 +14,7 @@ export default function About() {
   return (
     <section id="about" className="border-t border-border/60 py-[clamp(4rem,10vh,8rem)]">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <Reveal>
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-primary">01 / About</p>
@@ -30,7 +32,9 @@ export default function About() {
             </button>
           )}
         </div>
+        </Reveal>
 
+        <Reveal delay={0.1}>
         <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
           {paragraphs.length > 0 ? (
             paragraphs.map((p, i) => <p key={i}>{p}</p>)
@@ -38,6 +42,7 @@ export default function About() {
             <p className="text-muted-foreground/60">No bio yet.</p>
           )}
         </div>
+        </Reveal>
       </div>
 
       <EditProfileDialog open={editOpen} onOpenChange={setEditOpen} />

@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 
 const EXPERIENCE = [
   {
@@ -50,6 +51,7 @@ export default function Experience() {
   return (
     <section id="experience" className="border-t border-border/60 py-[clamp(4rem,10vh,8rem)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
         <div className="mb-12 max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">02 / Experience</p>
           <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
@@ -60,10 +62,12 @@ export default function Experience() {
             consistent thread of security, root-cause analysis, and reliable delivery.
           </p>
         </div>
+        </Reveal>
 
         <div className="relative border-l border-border/70 pl-6 sm:pl-8">
-          {EXPERIENCE.map((job) => (
-            <article key={job.company} className="relative mb-12 last:mb-0">
+          {EXPERIENCE.map((job, i) => (
+            <Reveal key={job.company} delay={i * 0.08}>
+            <article className="relative mb-12 last:mb-0">
               <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background sm:-left-[37px]" />
               <p className="font-mono text-xs text-primary">{job.dates}</p>
               <h3 className="mt-1.5 font-heading text-lg font-semibold">{job.company}</h3>
@@ -77,9 +81,11 @@ export default function Experience() {
                 ))}
               </ul>
             </article>
+            </Reveal>
           ))}
         </div>
 
+        <Reveal delay={0.1}>
         <div className="mt-12 rounded-2xl border border-border bg-card p-6">
           <h3 className="font-mono text-xs uppercase tracking-widest text-primary">
             Earlier Experience
@@ -92,6 +98,7 @@ export default function Experience() {
             ))}
           </ul>
         </div>
+        </Reveal>
       </div>
     </section>
   );

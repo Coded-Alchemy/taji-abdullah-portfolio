@@ -11,7 +11,7 @@ export default function CertCard({ cert, isOwner, editMode, busy, onEdit, onDele
   const inProgress = c.status === 'In Progress';
 
   return (
-    <article className="relative flex flex-col items-start rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md">
+    <article className="relative flex h-full flex-col items-start rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md">
       {isOwner && editMode && (
         <div className="absolute right-3 top-3 flex gap-1">
           <button
