@@ -8,6 +8,7 @@ import Projects from '@/components/portfolio/Projects';
 import Skills from '@/components/portfolio/Skills';
 import Certifications from '@/components/portfolio/Certifications';
 import Contact from '@/components/portfolio/Contact';
+import Footer from '@/components/portfolio/Footer';
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
           <Certifications />
         </main>
         <Contact />
+        <Footer />
       </div>
     </EditModeProvider>
   );
