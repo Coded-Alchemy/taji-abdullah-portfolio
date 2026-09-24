@@ -48,7 +48,7 @@ function App() {
 
   return (
     <AuthProvider>
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
         <QueryClientProvider client={queryClientInstance}>
           <Router>
             <ScrollToTop />
