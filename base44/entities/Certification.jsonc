@@ -1,0 +1,34 @@
+{
+  "name": "Certification",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "date_earned": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Earned",
+        "In Progress"
+      ],
+      "default": "Earned"
+    },
+    "credential_url": {
+      "type": "string"
+    },
+    "badge_image": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "issuer",
+    "status"
+  ]
+}
