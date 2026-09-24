@@ -1,4 +1,5 @@
 import React from 'react';
+import { EditModeProvider } from '@/components/portfolio/EditModeContext';
 import Navbar from '@/components/portfolio/Navbar';
 import Hero from '@/components/portfolio/Hero';
 import About from '@/components/portfolio/About';
@@ -10,17 +11,19 @@ import Contact from '@/components/portfolio/Contact';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Certifications />
-      </main>
-      <Contact />
-    </div>
+    <EditModeProvider>
+      <div className="min-h-screen bg-background text-foreground">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Certifications />
+        </main>
+        <Contact />
+      </div>
+    </EditModeProvider>
   );
 }

@@ -1,10 +1,16 @@
-import React, { useRef } from 'react';
-import { ArrowDown, MapPin } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { MapPin, ArrowDown, Download, Linkedin, Github, Mail, Pencil } from 'lucide-react';
 import { Image } from '@/components/ui/image';
+import { useEditMode } from './EditModeContext';
+import EditProfileDialog from './EditProfileDialog';
 
 const HERO_BG = 'https://media.base44.com/images/public/6ab468e93e16489770245782/2538bbb14_generated_dabdae19.jpg';
 
+const isPlaceholder = (v) => !v || v.startsWith('[');
+
 export default function Hero() {
+  const { profile, isOwner, editMode } = useEditMode();
+  const [editOpen, setEditOpen] = useState(false);
   const bgRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -14,6 +20,31 @@ export default function Hero() {
     const y = (e.clientY / window.innerHeight - 0.5) * 20;
     bgRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.05)`;
   };
+
+  const fullName = profile?.full_name || 'Your Name';
+  const headline = profile?.headline || 'Your headline';
+  const location = profile?.location || '';
+  const openToWork = profile?.open_to_work ?? false;
+  const resumeUrl = profile?.resume_url || '';
+  const hasResume = !isPlaceholder(resumeUrl);
+  const avatar = profile?.avatar_image || '';
+  const hasAvatar = !isPlaceholder(avatar);
+  const email = profile?.email || '';
+  const linkedin = profile?.linkedin_url || '';
+  const github = profile?.github_url || '';
+
+  const socials = [
+    { url: linkedin, Icon: Linkedin, label: 'LinkedIn' },
+    { url: github, Icon: Github, label: 'GitHub' },
+    { url: email ? `mailto:${email}` : '', Icon: Mail, label: 'Email' },
+  ].filter((s) => s.url);
+
+  const initials = fullName
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <section
@@ -37,72 +68,102 @@ export default function Hero() {
       <div className="relative mx-auto w-full max-w-6xl px-5 py-[clamp(4rem,10vh,8rem)] sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 font-mono text-xs text-muted-foreground backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Pivoting into Security Operations
-            </p>
+            {openToWork && (
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-600 dark:text-green-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+                Open to Work
+              </span>
+            )}
+
             <h1 className="text-balance font-heading text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              Taji Abdullah
+              {fullName}
             </h1>
             <p className="mt-4 text-balance font-heading text-xl font-semibold text-foreground sm:text-2xl">
-              Security-Focused Software Engineer
+              {headline}
             </p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Security-focused software engineer with 15+ years of professional engineering
-              experience and hands-on security operations practice built through a self-directed
-              home lab — detection-as-code pipelines, MITRE ATT&CK-mapped threat research, and four
-              industry certifications.
-            </p>
+
+            {!isPlaceholder(location) && (
+              <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4" />
+                {location}
+              </p>
+            )}
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
-                View Projects
+                View My Work
                 <ArrowDown className="h-4 w-4" />
               </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
-              >
-                Get in touch
-              </a>
+              {hasResume ? (
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
+                >
+                  Download Resume
+                  <Download className="h-4 w-4" />
+                </a>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-2 rounded-lg border border-dashed border-border px-5 py-2.5 text-sm font-medium text-muted-foreground"
+                  title="Add a resume URL to enable this button"
+                >
+                  Download Resume
+                  <Download className="h-4 w-4" />
+                </span>
+              )}
             </div>
 
-            <p className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5" />
-              Location available on request
-            </p>
+            {socials.length > 0 && (
+              <div className="mt-6 flex items-center gap-3">
+                {socials.map(({ url, Icon, label }) => (
+                  <a
+                    key={label}
+                    href={url}
+                    target={url.startsWith('http') ? '_blank' : undefined}
+                    rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                    aria-label={label}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {isOwner && editMode && (
+              <button
+                onClick={() => setEditOpen(true)}
+                className="mt-8 inline-flex items-center gap-1.5 rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+                Edit Profile
+              </button>
+            )}
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl border border-border bg-card/80 p-5 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] backdrop-blur dark:shadow-[0_4px_20px_-5px_rgba(0,0,0,0.4)]">
-              <div className="mb-3 flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-red-400/80" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
-                <span className="h-3 w-3 rounded-full bg-green-400/80" />
-                <span className="ml-2 font-mono text-xs text-muted-foreground">engineer.config.ts</span>
+          <div className="flex justify-center lg:col-span-5">
+            <div className="relative h-56 w-56 sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+              <div className="absolute inset-0 rounded-full bg-primary/10 blur-2xl" />
+              <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-border bg-card shadow-xl">
+                {hasAvatar ? (
+                  <Image src={avatar} alt={fullName} fittingType="fill" className="h-full w-full" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-4xl font-bold text-muted-foreground">
+                    {initials}
+                  </div>
+                )}
               </div>
-              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
-{`const engineer = {
-  name: "Taji Abdullah",
-  role: "Security-Focused SWE",
-  focus: [
-    "Detection Engineering",
-    "Threat Research",
-    "SOC Operations",
-  ],
-  stack: ["Splunk", "Sigma", "Python", "Terraform"],
-  certs: 4,
-  experience: "15+ years",
-  pivoting_to: "Security Operations",
-};`}
-              </pre>
             </div>
           </div>
         </div>
       </div>
+
+      <EditProfileDialog open={editOpen} onOpenChange={setEditOpen} />
     </section>
   );
 }

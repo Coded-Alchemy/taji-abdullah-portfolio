@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { Menu, X, Moon, Sun, Pencil } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { useEditMode } from './EditModeContext';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -14,15 +14,11 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const { isOwner, editMode, setEditMode } = useEditMode();
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isOwner, setIsOwner] = useState(false);
-  const [editMode, setEditMode] = useState(false);
 
   useEffect(() => setMounted(true), []);
-  useEffect(() => {
-    base44.auth.isAuthenticated().then(setIsOwner).catch(() => setIsOwner(false));
-  }, []);
 
   const current = resolvedTheme || theme;
   const isDark = current === 'dark';
@@ -30,9 +26,16 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Primary">
-          <a href="#top" className="flex items-center gap-2 font-heading text-base font-bold tracking-tight" aria-label="Back to top">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-bold">
+        <nav
+          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
+          aria-label="Primary"
+        >
+          <a
+            href="#top"
+            className="flex items-center gap-2 font-heading text-base font-bold tracking-tight"
+            aria-label="Back to top"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">
               TA
             </span>
             <span className="hidden sm:inline">Taji Abdullah</span>
@@ -53,7 +56,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             {isOwner && (
               <button
-                onClick={() => setEditMode((v) => !v)}
+                onClick={() => setEditMode(!editMode)}
                 className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                   editMode
                     ? 'border-primary bg-primary text-primary-foreground'
@@ -106,7 +109,8 @@ export default function Navbar() {
 
       {isOwner && editMode && (
         <div className="sticky top-16 z-40 border-b border-primary/30 bg-primary/10 px-5 py-2 text-center text-xs font-medium text-primary">
-          Edit Mode is on — inline content editing will be wired up in a later step.
+          Edit Mode is on — click “Edit” on the Hero or About section to update your profile,
+          avatar, and resume.
         </div>
       )}
     </>
