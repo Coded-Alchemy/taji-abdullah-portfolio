@@ -5,6 +5,7 @@ import { useEditMode } from './EditModeContext';
 import { useToast } from '@/components/ui/use-toast';
 import CertCard from './CertCard';
 import EditCertificationDialog from './EditCertificationDialog';
+import CredlyBadges from './CredlyBadges';
 import Reveal from './Reveal';
 
 function parseDate(s) {
@@ -139,6 +140,8 @@ export default function Certifications() {
             ))}
           </div>
         )}
+
+        <CredlyBadges />
       </div>
 
       <EditCertificationDialog
