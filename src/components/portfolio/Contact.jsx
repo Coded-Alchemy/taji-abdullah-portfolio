@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Linkedin, Github, Check, Send, Loader2, Inbox } from 'lucide-react';
+import { Linkedin, Github, Award, Check, Send, Loader2, Inbox } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useEditMode } from './EditModeContext';
 import { useToast } from '@/components/ui/use-toast';
@@ -24,6 +24,7 @@ export default function Contact() {
 
   const linkedin = profile?.linkedin_url;
   const github = profile?.github_url;
+  const credly = profile?.credly_url;
   const openToWork = profile?.open_to_work;
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -121,6 +122,17 @@ export default function Contact() {
                     aria-label="GitHub"
                   >
                     <Github className="h-4 w-4" />
+                  </a>
+                )}
+                {!isPlaceholder(credly) && (
+                  <a
+                    href={safeUrl(credly)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                    aria-label="Credly"
+                  >
+                    <Award className="h-4 w-4" />
                   </a>
                 )}
               </div>

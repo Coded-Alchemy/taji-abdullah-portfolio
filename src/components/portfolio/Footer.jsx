@@ -1,6 +1,7 @@
 import React from 'react';
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, Award } from 'lucide-react';
 import { useEditMode } from './EditModeContext';
+import { safeUrl } from '@/lib/safeUrl';
 
 const isPlaceholder = (v) => !v || v.startsWith('[');
 
@@ -9,6 +10,7 @@ export default function Footer() {
   const name = profile?.full_name || 'Taji Abdullah';
   const linkedin = profile?.linkedin_url;
   const github = profile?.github_url;
+  const credly = profile?.credly_url;
 
   return (
     <footer className="border-t border-border/60 bg-card/30">
@@ -31,13 +33,24 @@ export default function Footer() {
             )}
             {!isPlaceholder(github) && (
               <a
-                href={github}
+                href={safeUrl(github)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                 aria-label="GitHub"
               >
                 <Github className="h-4 w-4" />
+              </a>
+            )}
+            {!isPlaceholder(credly) && (
+              <a
+                href={safeUrl(credly)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                aria-label="Credly"
+              >
+                <Award className="h-4 w-4" />
               </a>
             )}
           </div>

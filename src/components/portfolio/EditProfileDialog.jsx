@@ -37,6 +37,7 @@ export default function EditProfileDialog({ open, onOpenChange }) {
         email: profile.email || '',
         linkedin_url: profile.linkedin_url || '',
         github_url: profile.github_url || '',
+        credly_url: profile.credly_url || '',
         resume_url: profile.resume_url || '',
         avatar_image: profile.avatar_image || '',
         open_to_work: profile.open_to_work ?? true,
@@ -148,6 +149,11 @@ export default function EditProfileDialog({ open, onOpenChange }) {
           <div className="grid gap-2">
             <Label htmlFor="github_url">GitHub URL</Label>
             <Input id="github_url" value={form.github_url} onChange={(e) => set('github_url', e.target.value)} />
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="credly_url">Credly URL</Label>
+            <Input id="credly_url" value={form.credly_url} onChange={(e) => set('credly_url', e.target.value)} />
           </div>
 
           <div className="grid gap-2">

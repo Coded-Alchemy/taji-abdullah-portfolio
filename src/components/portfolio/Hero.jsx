@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { MapPin, ArrowDown, Download, Linkedin, Github, Pencil } from 'lucide-react';
+import { MapPin, ArrowDown, Download, Linkedin, Github, Award, Pencil } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { safeUrl } from '@/lib/safeUrl';
 import { useEditMode } from './EditModeContext';
@@ -33,10 +33,12 @@ export default function Hero() {
   const hasAvatar = !isPlaceholder(avatar);
   const linkedin = profile?.linkedin_url || '';
   const github = profile?.github_url || '';
+  const credly = profile?.credly_url || '';
 
   const socials = [
     { url: linkedin, Icon: Linkedin, label: 'LinkedIn' },
     { url: github, Icon: Github, label: 'GitHub' },
+    { url: credly, Icon: Award, label: 'Credly' },
   ].filter((s) => s.url);
 
   const initials = fullName

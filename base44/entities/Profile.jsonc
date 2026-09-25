@@ -23,6 +23,9 @@
     "github_url": {
       "type": "string"
     },
+    "credly_url": {
+      "type": "string"
+    },
     "resume_url": {
       "type": "string"
     },
