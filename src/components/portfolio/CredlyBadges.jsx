@@ -8,6 +8,7 @@ const BADGE_IDS = [
   '98265b14-73f0-4d9f-b25f-f12bed6d8fd0',
   'eed3aea5-c53f-4dc1-a294-a8f93a9960ae',
   'd7bf3566-a84e-42b1-af69-d6d8451cfc99',
+  '74a2e78d-64f5-454a-8e7f-306747da374d',
 ];
 
 const SCRIPT_SRC = '//cdn.credly.com/assets/utilities/embed.js';
