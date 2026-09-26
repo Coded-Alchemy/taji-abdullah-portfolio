@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
-import { Menu, X, Moon, Sun, Pencil } from 'lucide-react';
+import { Menu, X, Moon, Sun, Pencil, LogIn, LogOut } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
 import { useEditMode } from './EditModeContext';
 
 const NAV_LINKS = [
@@ -19,6 +20,11 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  const handleLogout = async () => {
+    await base44.auth.logout();
+    window.location.reload();
+  };
 
   const current = resolvedTheme || theme;
   const isDark = current === 'dark';
@@ -68,6 +74,26 @@ export default function Navbar() {
                 <Pencil className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Edit</span>
               </button>
+            )}
+
+            {isOwner ? (
+              <button
+                onClick={handleLogout}
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                aria-label="Log out"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            ) : (
+              <a
+                href="/login"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                aria-label="Log in"
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Login</span>
+              </a>
             )}
 
             <button
