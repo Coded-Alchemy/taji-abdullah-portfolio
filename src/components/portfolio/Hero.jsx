@@ -23,8 +23,8 @@ export default function Hero() {
     bgRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.05)`;
   };
 
-  const fullName = profile?.full_name || 'Your Name';
-  const headline = profile?.headline || 'Your headline';
+  const fullName = profile?.full_name || '';
+  const headline = profile?.headline || '';
   const location = profile?.location || '';
   const openToWork = profile?.open_to_work ?? false;
   const resumeUrl = profile?.resume_url || '';
@@ -77,12 +77,16 @@ export default function Hero() {
               </span>
             )}
 
-            <h1 className="text-balance font-heading text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              {fullName}
-            </h1>
-            <p className="mt-4 text-balance font-heading text-xl font-semibold text-foreground sm:text-2xl">
-              {headline}
-            </p>
+            {fullName && (
+              <h1 className="text-balance font-heading text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+                {fullName}
+              </h1>
+            )}
+            {headline && (
+              <p className="mt-4 text-balance font-heading text-xl font-semibold text-foreground sm:text-2xl">
+                {headline}
+              </p>
+            )}
 
             {!isPlaceholder(location) && (
               <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
